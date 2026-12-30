@@ -53,8 +53,25 @@ def exercise_two(orders_df):
 
 
 def exercise_three(products_df):
+    """Check both datasets.
+1. Count missing values in every column.
+2. Find columns containing missing values.
+3. Calculate the percentage of missing values per column.
+4. Display only rows containing at least one missing value."""
+
     print("\n-----------------------Orders Table----------------------------------\n")
     print(products_df.head())
+    missing_value = products_df.isnull().sum()
+    col_missing_val = products_df.isnull().any(axis=0)
+    ratio_missing_val_col = products_df.isnull().mean()
+    least_missing_val = products_df.isnull().any(axis=1)
+    rows_missing_val = products_df[least_missing_val]
+    print("missing values in every column\n", missing_value)
+    print("\ncolumn containing missing values\n", col_missing_val)
+    print("\n percentage of missing values per column\n", ratio_missing_val_col*100)
+    print("\n least one missing values in rows\n", rows_missing_val)
+    
+    
     
     
 def main():
