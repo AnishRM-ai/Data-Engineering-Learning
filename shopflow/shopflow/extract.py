@@ -27,3 +27,5 @@ def profile(df: pd.DataFrame, name: str = "table") -> None:
     print("blank values per column:")
     print(blanks[blanks > 0].to_string() or "  none")
     print("fully duplicated rows:", df.duplicated().sum())
+    print("Unique values: ", df.nunique())
+    
